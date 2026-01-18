@@ -1,0 +1,159 @@
+---
+import TurboLayout from '../../layouts/TurboLayout.astro';
+import SupervisorControls from '../../components/SupervisorControls';
+
+export const prerender = false;
+
+const role = Astro.cookies.get('auth_role')?.value;
+if (role !== 'supervisor') {
+    return Astro.redirect('/supervisor/login');
+}
+---
+
+<TurboLayout title="Supervisor Dashboard">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-white">Supervisor Command</h1>
+                <p class="text-slate-400 text-sm">Welcome, Commander. System secure.</p>
+            </div>
+            <button id="logoutBtn" class="px-4 py-2 bg-red-900/50 hover:bg-red-900 text-red-200 rounded border border-red-800 transition-colors text-sm">Terminate Session</button>
+        </div>
+
+        <div class="bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-800 min-h-[800px] flex flex-col">
+             <!-- Tabs -->
+            <div class="border-b border-slate-800 flex overflow-x-auto">
+                <button class="tab-btn px-6 py-4 text-sm font-bold uppercase tracking-wider text-cyan-500 border-b-2 border-cyan-500 hover:bg-slate-800 transition-colors focus:outline-none whitespace-nowrap" data-target="dispatch">
+                    Dispatch / Duty
+                </button>
+                <button class="tab-btn px-6 py-4 text-sm font-bold uppercase tracking-wider text-slate-400 border-b-2 border-transparent hover:text-white hover:bg-slate-800 transition-colors focus:outline-none whitespace-nowrap" data-target="logs">
+                    Tow Logs
+                </button>
+                <button class="tab-btn px-6 py-4 text-sm font-bold uppercase tracking-wider text-slate-400 border-b-2 border-transparent hover:text-white hover:bg-slate-800 transition-colors focus:outline-none whitespace-nowrap" data-target="contracts">
+                    Contract Logs
+                </button>
+                <button class="tab-btn px-6 py-4 text-sm font-bold uppercase tracking-wider text-slate-400 border-b-2 border-transparent hover:text-white hover:bg-slate-800 transition-colors focus:outline-none whitespace-nowrap" data-target="admin">
+                    Admin Records
+                </button>
+                 <button class="tab-btn px-6 py-4 text-sm font-bold uppercase tracking-wider text-slate-400 border-b-2 border-transparent hover:text-white hover:bg-slate-800 transition-colors focus:outline-none whitespace-nowrap" data-target="spawns">
+                    Spawn Codes
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 bg-slate-950 flex-grow">
+                
+                <!-- Dispatch Panel -->
+                <div id="dispatch" class="tab-content">
+                    <SupervisorControls client:load />
+                </div>
+
+                <!-- Tow Logs -->
+                <div id="logs" class="tab-content hidden space-y-6">
+                    <h2 class="text-2xl font-bold text-white mb-4">Tow Operation Logs</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-800 p-6 rounded border border-slate-700">
+                            <h3 class="text-lg font-bold text-white mb-2">Submit New Log</h3>
+                            <p class="text-slate-400 text-sm mb-4">Manual entry for supervisor overrides.</p>
+                            <a href="https://docs.google.com/forms/d/1fhfUItq40MkYvqDW14hhTZUeLS1uFSsGy1fCldCOl_0/viewform" target="_blank" class="text-cyan-400 hover:underline">Open Form &rarr;</a>
+                        </div>
+                         <div class="bg-slate-800 p-6 rounded border border-slate-700">
+                            <h3 class="text-lg font-bold text-white mb-2">View Log Database</h3>
+                            <p class="text-slate-400 text-sm mb-4">Access the master response sheet.</p>
+                            <button disabled class="text-slate-600 cursor-not-allowed">Access Restricted (Link Unavailable)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contract Logs -->
+                <div id="contracts" class="tab-content hidden">
+                    <h2 class="text-2xl font-bold text-white mb-4">Contract Management</h2>
+                    <div class="bg-slate-800 p-12 rounded border border-slate-700 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-slate-600 mx-auto mb-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        <h3 class="text-xl font-bold text-white">No Contracts Active</h3>
+                        <p class="text-slate-400 mt-2">There are no pending contract logs to review.</p>
+                    </div>
+                </div>
+
+                <!-- Admin -->
+                <div id="admin" class="tab-content hidden">
+                    <h2 class="text-2xl font-bold text-white mb-4">Internal Admin Records</h2>
+                    <ul class="space-y-4">
+                        <li class="bg-slate-800 p-4 rounded border border-slate-700 flex justify-between items-center">
+                            <span class="text-slate-300">Employee Roster Master Sheet</span>
+                            <a href="https://docs.google.com/spreadsheets/d/1k6a1XNKJwXO9hclNZj0LK7rU_WAU7Cm1pT4zYIvd7yE/edit?gid=103253957#gid=103253957" target="_blank" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded">Open</a>
+                        </li>
+                        <li class="bg-slate-800 p-4 rounded border border-slate-700 flex justify-between items-center">
+                            <span class="text-slate-300">SOP Master Document</span>
+                            <a href="https://docs.google.com/document/d/1q4cmOIBamsJDzA2j1ZjF0y9MrQCeoTmcSIWO5Z75oOA/edit" target="_blank" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded">Open</a>
+                        </li>
+                    </ul>
+                </div>
+
+                 <!-- Spawns -->
+                <div id="spawns" class="tab-content hidden">
+                    <h2 class="text-2xl font-bold text-white mb-4">Vehicle Spawn Codes</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-700">
+                                    <th class="py-2">Vehicle</th>
+                                    <th class="py-2">Code</th>
+                                    <th class="py-2">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300 divide-y divide-slate-800">
+                                <tr>
+                                    <td class="py-3">Flatbed Tow</td>
+                                    <td class="py-3 font-mono text-cyan-400">FLATBED</td>
+                                    <td class="py-3 text-sm text-slate-500">Standard issue</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3">Tow Truck (Hook)</td>
+                                    <td class="py-3 font-mono text-cyan-400">TOWTRUCK</td>
+                                    <td class="py-3 text-sm text-slate-500">Old style</td>
+                                </tr>
+                                 <tr>
+                                    <td class="py-3">Service Scout</td>
+                                    <td class="py-3 font-mono text-cyan-400">GUARDIAN</td>
+                                    <td class="py-3 text-sm text-slate-500">Off-road capability</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</TurboLayout>
+
+<script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Reset
+            buttons.forEach(b => {
+                b.classList.remove('border-cyan-500', 'text-cyan-500');
+                b.classList.add('border-transparent', 'text-slate-400');
+            });
+            // Activate
+            btn.classList.remove('border-transparent', 'text-slate-400');
+            btn.classList.add('border-cyan-500', 'text-cyan-500');
+
+            // Hide/Show content
+            contents.forEach(c => c.classList.add('hidden'));
+            const target = btn.getAttribute('data-target');
+            document.getElementById(target).classList.remove('hidden');
+        });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/auth', { method: 'DELETE' });
+        window.location.href = '/supervisor/login';
+    });
+</script>

@@ -1,0 +1,37 @@
+---
+import TurboLayout from '../layouts/TurboLayout.astro';
+
+const team = [
+    { id: 'TT-01', name: 'John Marker', role: 'Owner', color: 'text-cyan-400' },
+    { id: 'TT-02', name: 'Jack Moore', role: 'Co-Owner', color: 'text-cyan-400' },
+    { id: 'TT-03', name: 'James Miller', role: 'HR - Turbo Tune', color: 'text-purple-400' },
+    { id: 'TT-10', name: 'M. Lopez', role: 'Tow Director', color: 'text-yellow-400' },
+    { id: 'TT-15', name: 'H. Lopez', role: 'Mechanic Supervisor', color: 'text-blue-400' },
+    { id: 'TT-28', name: 'M. Hiuff', role: 'Mechanic', color: 'text-slate-300' },
+    { id: 'TR-32', name: 'X. Sullivan', role: 'Trainee', color: 'text-slate-500' },
+];
+---
+
+<TurboLayout title="Meet the Team">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold text-white mb-4">Meet the Team</h1>
+            <p class="text-slate-400 max-w-2xl mx-auto">The professionals keeping Turbo Tune running smoothly.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {team.map((member) => (
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-500/50 transition-all hover:transform hover:-translate-y-1 shadow-lg">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-slate-700 rounded text-xs font-mono text-slate-300">{member.id}</span>
+                            <div class="w-2 h-2 rounded-full bg-cyan-500"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">{member.name}</h3>
+                        <p class={`text-sm font-medium ${member.color} uppercase tracking-wide`}>{member.role}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</TurboLayout>
