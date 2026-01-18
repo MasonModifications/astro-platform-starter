@@ -1,0 +1,70 @@
+---
+import TurboLayout from '../../layouts/TurboLayout.astro';
+
+export const prerender = false;
+
+const role = Astro.cookies.get('auth_role')?.value;
+if (role !== 'employee' && role !== 'supervisor') {
+    return Astro.redirect('/employee/login');
+}
+---
+
+<TurboLayout title="Employee Dashboard">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-white">Employee Dashboard</h1>
+            <button id="logoutBtn" class="text-sm text-red-400 hover:text-red-300 underline">Sign Out</button>
+        </div>
+
+        <div class="bg-slate-800 rounded-lg shadow-xl overflow-hidden border border-slate-700">
+            <div class="border-b border-slate-700">
+                <nav class="-mb-px flex" aria-label="Tabs">
+                    <button class="tab-btn w-1/2 py-4 px-1 text-center border-b-2 border-cyan-500 text-cyan-500 font-medium text-sm hover:text-cyan-400 focus:outline-none" data-target="tow-log">
+                        Tow Log
+                    </button>
+                    <button class="tab-btn w-1/2 py-4 px-1 text-center border-b-2 border-transparent text-slate-400 font-medium text-sm hover:text-slate-300 focus:outline-none" data-target="payment">
+                        Payment Request
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 sm:p-6 bg-slate-100 min-h-[600px]">
+                <div id="tow-log" class="tab-content h-full">
+                    <iframe src="https://docs.google.com/forms/d/1fhfUItq40MkYvqDW14hhTZUeLS1uFSsGy1fCldCOl_0/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                </div>
+                <div id="payment" class="tab-content hidden h-full">
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScFRHxXc1wvWnZ2v37_KllS-rEOVb57keS32_4Xsn9iAORpTg/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</TurboLayout>
+
+<script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Reset buttons
+            buttons.forEach(b => {
+                b.classList.remove('border-cyan-500', 'text-cyan-500');
+                b.classList.add('border-transparent', 'text-slate-400');
+            });
+            // Activate clicked
+            btn.classList.remove('border-transparent', 'text-slate-400');
+            btn.classList.add('border-cyan-500', 'text-cyan-500');
+
+            // Hide all content
+            contents.forEach(c => c.classList.add('hidden'));
+            // Show target
+            const target = btn.getAttribute('data-target');
+            document.getElementById(target).classList.remove('hidden');
+        });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/auth', { method: 'DELETE' });
+        window.location.href = '/employee/login';
+    });
+</script>

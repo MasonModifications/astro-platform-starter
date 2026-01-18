@@ -1,0 +1,54 @@
+---
+import TurboLayout from '../layouts/TurboLayout.astro';
+---
+
+<TurboLayout title="Contact Us">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-extrabold text-white mb-4">Get in Touch</h1>
+            <p class="text-slate-400 text-lg">We are always available to assist. Choose your preferred method of contact below.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Discord -->
+            <div class="bg-slate-800 rounded-xl p-8 border border-slate-700 hover:border-[#5865F2] transition-colors text-center group">
+                <div class="w-16 h-16 bg-[#5865F2]/20 text-[#5865F2] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#5865F2] group-hover:text-white transition-colors">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 13.486 13.486 0 0 0-3.333 6.61.071.071 0 0 0-.005.023A13.486 13.486 0 0 0 8.65 2.892a.074.074 0 0 0-.079-.037A19.791 19.791 0 0 0 3.683 4.37a.072.072 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.118.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.074.074 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Discord</h3>
+                <p class="text-slate-400 mb-6 text-sm">Join our server to open a ticket for service or support.</p>
+                <a href="https://discord.gg/Y4Akuf9EPn" target="_blank" rel="noopener noreferrer" class="inline-block w-full px-4 py-2 bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold rounded-lg transition-colors">
+                    Join Server
+                </a>
+            </div>
+
+            <!-- Phone -->
+            <div class="bg-slate-800 rounded-xl p-8 border border-slate-700 hover:border-green-500 transition-colors text-center group">
+                <div class="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Phone</h3>
+                <p class="text-slate-400 mb-6 text-sm">Call us anytime for immediate assistance.</p>
+                <a href="tel:2193734369" class="inline-block w-full px-4 py-2 bg-green-600 hover:bg-green-500 text-white font-bold rounded-lg transition-colors">
+                    (219) 373-4369
+                </a>
+            </div>
+
+            <!-- Radio -->
+            <div class="bg-slate-800 rounded-xl p-8 border border-slate-700 hover:border-yellow-500 transition-colors text-center group">
+                <div class="w-16 h-16 bg-yellow-500/20 text-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Radio</h3>
+                <p class="text-slate-400 mb-6 text-sm">Direct in-game communication channel.</p>
+                <div class="inline-block w-full px-4 py-2 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg transition-colors cursor-default">
+                    Channel 10
+                </div>
+            </div>
+        </div>
+    </div>
+</TurboLayout>

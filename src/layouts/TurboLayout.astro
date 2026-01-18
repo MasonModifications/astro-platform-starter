@@ -1,0 +1,49 @@
+---
+import Navbar from '../components/Navbar.astro';
+import '../styles/globals.css';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-slate-950 text-slate-100">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Turbo Tune - Premium Automotive Services" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Turbo Tune</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	</head>
+	<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-white">
+		<Navbar />
+		<main class="flex-grow">
+			<slot />
+		</main>
+        <footer class="bg-slate-900 border-t border-slate-800 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
+                <p>&copy; {new Date().getFullYear()} Turbo Tune. All rights reserved.</p>
+            </div>
+        </footer>
+	</body>
+</html>
+
+<style is:global>
+    /* Custom font settings if needed, otherwise Tailwind's sans defaults are fine, 
+       but we loaded Inter so let's use it as default sans via Tailwind config or CSS var override if needed.
+       For now, standard sans is fine as it usually picks up system fonts or we can set it explicitly.
+    */
+    :root {
+        --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    }
+    body {
+        font-family: var(--font-sans);
+    }
+</style>
